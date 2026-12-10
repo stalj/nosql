@@ -247,10 +247,12 @@ _paginate: false
 
 # Running Neo4j
 
-1. Clone `nosql` repository in VS Code.
-2. Open a terminal window in the `neo4j` folder.
-3. Run Neo4j: `docker compose up -d`
-4. Verify container status: `docker ps`
+1. Open a terminal window on a Linux desktop.
+2. Clone repository (this creates the nosql directory on desktop):
+   `git clone https://github.com/stalj/nosql.git`
+3. Open a terminal window in the `neo4j` folder.
+4. Start Neo4j: `docker compose up -d`
+5. Verify that the container is running: `docker ps`
 
 ---
 
@@ -260,8 +262,11 @@ _paginate: false
 
    `http://localhost:7474`
 
-2. Log in to Neo4j with the password `password`.
-3. 
+2. Log in to Neo4j Browser (default username is `neo4j` and password is `password`).
+3. Create a new query tab next to the Stream tab:
+   - Click the + button to the right of the Stream tab to open a new query tab.
+   - Rename the new tab to `MyQueries`.
+4. Use this window (`MyQueries`) to write and run your Cypher queries.
 
 ---
 
