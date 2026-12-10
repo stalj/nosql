@@ -1,12 +1,26 @@
 // =============================================================================
 // Neo4j (Cypher) Seed Script:
-// 1. Links 10 employees to existing :Company {name: "TechCorp"}
+// 1. Ensures TechCorp, Alice Smith (Task 1), and Bob Jones (Task 2) exist
 // 2. Creates two :Project nodes
-// 3. Assigns 7 employees to Project Alpha and 3 employees to Project Beta
-// Uses MERGE to stay idempotent on repeated execution.
+// 3. Links 10 employees to TechCorp and assigns 7 to Project Alpha, 3 to Project Beta
+// Uses MERGE + ON CREATE SET to stay idempotent on repeated execution.
 // =============================================================================
 
-MATCH (c:Company {name: "TechCorp"})
+// Ensure Company exists (Task 1)
+MERGE (c:Company {name: "TechCorp"})
+ON CREATE SET c.industry = "Software", c.city = "New York"
+
+// Ensure Alice Smith & WORKS_FOR exist (Task 1)
+MERGE (alice:Person {name: "Alice Smith"})
+ON CREATE SET alice.role = "Backend Developer", alice.salary = 85000, alice.remote = true
+MERGE (alice)-[ra:WORKS_FOR]->(c)
+ON CREATE SET ra.since = 2021, ra.employment_type = "Full-time"
+
+// Ensure Bob Jones & WORKS_FOR exist (Task 2)
+MERGE (bob:Person {name: "Bob Jones"})
+ON CREATE SET bob.role = "Frontend Developer", bob.salary = 78000, bob.remote = false
+MERGE (bob)-[rb:WORKS_FOR]->(c)
+ON CREATE SET rb.since = 2022, rb.employment_type = "Full-time"
 
 // Create two Project nodes
 MERGE (proj1:Project {name: "Project Alpha"})
@@ -22,7 +36,7 @@ MERGE (p1)-[r1:WORKS_FOR]->(c)
 ON CREATE SET r1.since = 2021, r1.employment_type = "Full-time"
 MERGE (p1)-[a1:ASSIGNED_TO]->(proj1)
 ON CREATE SET a1.allocation = 100, a1.role_on_project = "Data Lead"
-    
+
 // 2. David Miller (Project Alpha - 2/7)
 MERGE (p2:Person {name: "David Miller"})
 ON CREATE SET p2.role = "DevOps Engineer", p2.salary = 96000, p2.remote = true
