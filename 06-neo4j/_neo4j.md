@@ -296,10 +296,10 @@ _paginate: false
 **Scenario:** Load **10 employees** (`WORKS_FOR` **TechCorp**) and **2 projects** (`Project Alpha`, `Project Beta`).
 
 1. **Run `employees.cypher`**
-   - uses `MERGE` + `ON CREATE SET` for idempotency
+   - paste the file into your MyQueries window
+   - run the commands
 2. **Verify project split**
    - display full graph with **7** employees on `Project Alpha`, **3** employees on `Project Beta` (`[:ASSIGNED_TO]`)
-3. **Re-run the script** and confirm no duplicate nodes or relationships appear
 
 ---
 
