@@ -8,5 +8,14 @@ services:
       - redis_data:/data
     restart: unless-stopped
 
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: redisinsight_lab
+    ports:
+      - "5540:5540"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
 volumes:
   redis_data:
