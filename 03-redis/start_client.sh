@@ -1,29 +1,29 @@
 #!/usr/bin/env bash
 set -u
 
-URL="http://localhost:5540"
-REDIS_HOST="redis"
-REDIS_PORT="6379"
+SERVICE="redis"
+CONTAINER="redis_lab"
 
-echo "RedisInsight: $URL"
-echo "Połączenie z bazą w RedisInsight: host '$REDIS_HOST' (lub 'redis_lab'), port '$REDIS_PORT', bez hasła"
-
+echo "Łączenie z klientem redis-cli w usłudze '$SERVICE' (kontener: '$CONTAINER')..."
+echo "Aby wyjść z konsoli Redis, wpisz: exit (lub Ctrl+D)"
 echo
-read -r -p "Naciśnij Enter, aby otworzyć przeglądarkę..."
 
-if ! command -v xdg-open >/dev/null 2>&1; then
-    echo "Nie znaleziono xdg-open. Otwórz adres ręcznie w przeglądarce: $URL"
+# Sprawdź, czy kontener działa
+if ! docker compose ps --status running --services 2>/dev/null | grep -qx "$SERVICE"; then
+    echo "❌ Usługa '$SERVICE' nie jest uruchomiona."
+    echo "   Najpierw uruchom bazę skryptem startowym (docker compose up -d)."
+    echo
     read -r -p "Naciśnij Enter, aby zamknąć..."
     exit 1
 fi
 
-# Uruchom przeglądarkę odłączoną od terminala,
-# żeby zamknięcie okna terminala jej nie zabiło
-if command -v setsid >/dev/null 2>&1; then
-    setsid -f xdg-open "$URL" >/dev/null 2>&1
-else
-    nohup xdg-open "$URL" >/dev/null 2>&1 &
-fi
+# Uruchom interaktywny redis-cli (z TTY, aby działała historia i podpowiadanie)
+docker compose exec "$SERVICE" redis-cli
+RC=$?
 
-# Daj przeglądarce chwilę na start
-sleep 1
+if [ "$RC" -ne 0 ]; then
+    echo
+    echo "❌ Zakończono redis-cli z błędem (kod wyjścia: $RC)."
+    read -r -p "Naciśnij Enter, aby zamknąć..."
+    exit "$RC"
+fi
