@@ -93,4 +93,4 @@ else
 fi
 
 echo
-read -r -p "Naciśnij Enter, aby zamknąć..."
+read -r -p "Naciśnij Enter, aby zamknąć..." 

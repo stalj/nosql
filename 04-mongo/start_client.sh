@@ -23,4 +23,4 @@ docker exec -it "$CONTAINER" mongosh \
     -u "$MONGO_USER" \
     -p "$MONGO_PASS" \
     --authenticationDatabase "$AUTH_DB" \
-    "$DEFAULT_DB"
+    "$DEFAULT_DB" 
